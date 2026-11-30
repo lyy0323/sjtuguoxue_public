@@ -20,132 +20,66 @@ from datetime import datetime
 from pathlib import Path
 
 THEMES = {
-    "elegant": {
-        "body": "margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue','PingFang SC','Microsoft YaHei',sans-serif;font-size:16px;color:#333;line-height:1.8;letter-spacing:0.5px;",
-        "h1": "font-size:24px;font-weight:bold;color:#1a1a2e;text-align:center;margin:30px 0 20px;padding-bottom:10px;border-bottom:2px solid #e8e8e8;font-family:'Georgia','Songti SC',serif;",
-        "h2": "font-size:20px;font-weight:bold;color:#16213e;margin:25px 0 15px;padding-left:12px;border-left:4px solid #4a90d9;font-family:'Georgia','Songti SC',serif;",
-        "h3": "font-size:18px;font-weight:bold;color:#1a1a2e;margin:20px 0 10px;",
-        "h4": "font-size:16px;font-weight:bold;color:#333;margin:18px 0 8px;",
-        "p": "margin:10px 0;text-indent:0;line-height:1.8;",
-        "blockquote": "border-left:4px solid #4a90d9;padding:12px 15px;margin:15px 0;background:#f4f8fc;color:#555;font-size:15px;line-height:1.7;border-radius:0 4px 4px 0;",
-        "code_inline": "background:#f0f4f8;color:#c7254e;padding:2px 6px;border-radius:3px;font-size:14px;font-family:'Menlo','Monaco','Courier New',monospace;",
-        "code_block": "background:#f6f8fa;padding:16px;border-radius:6px;font-size:13px;line-height:1.6;overflow-x:auto;font-family:'Menlo','Monaco','Courier New',monospace;color:#333;margin:15px 0;white-space:pre-wrap;word-break:break-all;",
-        "ul": "margin:10px 0;padding-left:25px;",
-        "ol": "margin:10px 0;padding-left:25px;",
-        "li": "margin:5px 0;line-height:1.7;",
-        "a": "color:#4a90d9;text-decoration:none;border-bottom:1px solid #4a90d9;",
-        "img": "max-width:100%;border-radius:4px;margin:15px auto;display:block;",
+    "guoxue": {
+        "body": "margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue','PingFang SC','Microsoft YaHei',sans-serif;font-size:16px;color:#333333;line-height:1.8;",
+        "h1": "font-size:22px;font-weight:bold;color:#021eaa;text-align:left;margin:24px 0 16px;line-height:1.4;",
+        "h2": "text-align:left;margin:28px 0 12px;line-height:1.4;",
+        "h2_span": "font-size:20px;background-color:#021eaa;color:#ffffff;font-weight:bold;padding:2px 8px;border-radius:2px;display:inline-block;",
+        "h3": "font-size:18px;font-weight:bold;color:#021eaa;text-align:left;margin:16px 0 10px;line-height:1.5;",
+        "h4": "font-size:16px;font-weight:bold;color:#333333;text-align:left;margin:14px 0 8px;line-height:1.5;",
+        "p": "margin:10px 0;text-align:justify;line-height:1.8;font-size:16px;color:#333333;",
+        "blockquote_tag": "section",
+        "blockquote": "margin:12px 0;",
+        "blockquote_p": "margin:6px 0;text-align:justify;line-height:1.75;font-size:14px;color:#666666;",
+        "note": "margin:6px 0;text-align:justify;line-height:1.75;font-size:14px;color:#666666;",
+        "code_inline": "background:#f4f4f4;color:#021eaa;padding:2px 6px;border-radius:3px;font-size:14px;font-family:'Menlo','Monaco','Courier New',monospace;",
+        "code_block": "background:#f6f8fa;padding:14px;border-radius:4px;font-size:13px;line-height:1.6;overflow-x:auto;font-family:'Menlo','Monaco','Courier New',monospace;color:#333333;margin:15px 0;white-space:pre-wrap;word-break:break-all;",
+        "ul": "margin:10px 0;padding-left:24px;",
+        "ol": "margin:10px 0;padding-left:24px;",
+        "li": "margin:5px 0;line-height:1.75;text-align:justify;",
+        "a": "color:#021eaa;text-decoration:none;border-bottom:1px solid #021eaa;",
+        "img": "max-width:100%;margin:16px auto;display:block;",
         "table": "width:100%;border-collapse:collapse;margin:15px 0;font-size:14px;",
-        "th": "background:#f4f8fc;padding:10px 12px;border:1px solid #ddd;text-align:left;font-weight:bold;color:#16213e;",
-        "td": "padding:10px 12px;border:1px solid #ddd;",
-        "hr": "border:none;border-top:1px solid #e8e8e8;margin:25px 0;",
-        "strong": "color:#1a1a2e;font-weight:bold;",
-        "em": "font-style:italic;color:#555;",
-        "section": "padding:20px 15px;max-width:100%;box-sizing:border-box;",
-        "caption": "font-size:12px;color:#999;text-align:center;margin:8px 0 15px;",
-        "footnote": "font-size:13px;color:#888;margin:5px 0;line-height:1.6;padding-left:15px;",
-    },
-    "tech": {
-        "body": "margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue','PingFang SC',sans-serif;font-size:15px;color:#2c3e50;line-height:1.75;letter-spacing:0.3px;",
-        "h1": "font-size:24px;font-weight:bold;color:#1a1a2e;text-align:center;margin:30px 0 20px;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;",
-        "h2": "font-size:20px;font-weight:bold;color:#2c3e50;margin:25px 0 15px;padding:8px 16px;background:linear-gradient(to right,#667eea15,transparent);border-left:4px solid #667eea;border-radius:0 4px 4px 0;",
-        "h3": "font-size:17px;font-weight:bold;color:#34495e;margin:20px 0 10px;",
-        "h4": "font-size:15px;font-weight:bold;color:#34495e;margin:18px 0 8px;",
-        "p": "margin:10px 0;line-height:1.75;",
-        "blockquote": "border-left:4px solid #667eea;padding:12px 15px;margin:15px 0;background:#f8f9ff;color:#555;font-size:14px;line-height:1.7;border-radius:0 6px 6px 0;",
-        "code_inline": "background:#282c34;color:#abb2bf;padding:2px 6px;border-radius:3px;font-size:13px;font-family:'Fira Code','Menlo',monospace;",
-        "code_block": "background:#282c34;color:#abb2bf;padding:16px;border-radius:8px;font-size:13px;line-height:1.6;overflow-x:auto;font-family:'Fira Code','Menlo',monospace;margin:15px 0;white-space:pre-wrap;word-break:break-all;",
-        "ul": "margin:10px 0;padding-left:25px;",
-        "ol": "margin:10px 0;padding-left:25px;",
-        "li": "margin:5px 0;line-height:1.7;",
-        "a": "color:#667eea;text-decoration:none;border-bottom:1px dashed #667eea;",
-        "img": "max-width:100%;border-radius:8px;margin:15px auto;display:block;box-shadow:0 2px 12px rgba(0,0,0,0.1);",
-        "table": "width:100%;border-collapse:collapse;margin:15px 0;font-size:13px;",
-        "th": "background:#667eea;color:#fff;padding:10px 12px;border:1px solid #5a6fd6;text-align:left;font-weight:bold;",
-        "td": "padding:10px 12px;border:1px solid #e1e4e8;",
-        "hr": "border:none;height:2px;background:linear-gradient(to right,#667eea,#764ba2,transparent);margin:25px 0;",
-        "strong": "color:#667eea;font-weight:bold;",
-        "em": "font-style:italic;color:#7f8c8d;",
-        "section": "padding:20px 15px;max-width:100%;box-sizing:border-box;",
-        "caption": "font-size:12px;color:#7f8c8d;text-align:center;margin:8px 0 15px;",
-        "footnote": "font-size:13px;color:#7f8c8d;margin:5px 0;line-height:1.6;padding-left:15px;",
-    },
-    "warm": {
-        "body": "margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;font-size:16px;color:#5d4e37;line-height:1.85;letter-spacing:0.5px;",
-        "h1": "font-size:24px;font-weight:bold;color:#8b6914;text-align:center;margin:30px 0 20px;",
-        "h2": "font-size:20px;font-weight:bold;color:#8b6914;margin:25px 0 15px;padding:10px 16px;background:#fdf6e3;border-radius:8px;border-left:4px solid #e8a735;",
-        "h3": "font-size:17px;font-weight:bold;color:#6b5900;margin:20px 0 10px;",
-        "h4": "font-size:16px;font-weight:bold;color:#6b5900;margin:18px 0 8px;",
-        "p": "margin:10px 0;line-height:1.85;",
-        "blockquote": "border-left:4px solid #e8a735;padding:15px 18px;margin:15px 0;background:#fdf6e3;color:#6b5900;font-size:15px;line-height:1.75;border-radius:0 10px 10px 0;",
-        "code_inline": "background:#fdf6e3;color:#cb4b16;padding:2px 6px;border-radius:4px;font-size:14px;font-family:'Menlo',monospace;",
-        "code_block": "background:#fdf6e3;color:#5d4e37;padding:16px;border-radius:10px;font-size:13px;line-height:1.6;overflow-x:auto;font-family:'Menlo',monospace;margin:15px 0;border:1px solid #e8d5b0;white-space:pre-wrap;word-break:break-all;",
-        "ul": "margin:10px 0;padding-left:25px;",
-        "ol": "margin:10px 0;padding-left:25px;",
-        "li": "margin:5px 0;line-height:1.75;",
-        "a": "color:#e8a735;text-decoration:none;border-bottom:1px solid #e8a735;",
-        "img": "max-width:100%;border-radius:10px;margin:15px auto;display:block;",
-        "table": "width:100%;border-collapse:collapse;margin:15px 0;font-size:14px;",
-        "th": "background:#fdf6e3;padding:10px 12px;border:1px solid #e8d5b0;text-align:left;font-weight:bold;color:#8b6914;",
-        "td": "padding:10px 12px;border:1px solid #e8d5b0;",
-        "hr": "border:none;border-top:2px dashed #e8d5b0;margin:25px 0;",
-        "strong": "color:#8b6914;font-weight:bold;",
-        "em": "font-style:italic;color:#8b7355;",
-        "section": "padding:20px 15px;max-width:100%;box-sizing:border-box;background:#fffdf7;",
-        "caption": "font-size:12px;color:#8b7355;text-align:center;margin:8px 0 15px;",
-        "footnote": "font-size:13px;color:#8b7355;margin:5px 0;line-height:1.6;padding-left:15px;",
-    },
-    "minimal": {
-        "body": "margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue','PingFang SC',sans-serif;font-size:16px;color:#222;line-height:1.9;letter-spacing:0.3px;",
-        "h1": "font-size:26px;font-weight:300;color:#000;text-align:center;margin:35px 0 25px;letter-spacing:2px;",
-        "h2": "font-size:20px;font-weight:400;color:#000;margin:30px 0 15px;padding-bottom:8px;border-bottom:1px solid #000;",
-        "h3": "font-size:17px;font-weight:600;color:#111;margin:20px 0 10px;",
-        "h4": "font-size:16px;font-weight:600;color:#222;margin:18px 0 8px;",
-        "p": "margin:12px 0;line-height:1.9;",
-        "blockquote": "border-left:2px solid #000;padding:10px 20px;margin:20px 0;color:#555;font-size:15px;line-height:1.8;",
-        "code_inline": "background:#f5f5f5;color:#333;padding:2px 5px;border-radius:2px;font-size:14px;font-family:'Menlo',monospace;",
-        "code_block": "background:#fafafa;padding:20px;border:1px solid #e5e5e5;font-size:13px;line-height:1.7;overflow-x:auto;font-family:'Menlo',monospace;color:#333;margin:15px 0;white-space:pre-wrap;word-break:break-all;",
-        "ul": "margin:12px 0;padding-left:20px;",
-        "ol": "margin:12px 0;padding-left:20px;",
-        "li": "margin:6px 0;line-height:1.8;",
-        "a": "color:#000;text-decoration:underline;",
-        "img": "max-width:100%;margin:20px auto;display:block;",
-        "table": "width:100%;border-collapse:collapse;margin:20px 0;font-size:14px;",
-        "th": "padding:10px 12px;border-bottom:2px solid #000;text-align:left;font-weight:600;",
-        "td": "padding:10px 12px;border-bottom:1px solid #eee;",
-        "hr": "border:none;border-top:1px solid #ddd;margin:30px 0;",
-        "strong": "font-weight:600;",
-        "em": "font-style:italic;",
-        "section": "padding:25px 20px;max-width:100%;box-sizing:border-box;",
-        "caption": "font-size:12px;color:#999;text-align:center;margin:8px 0 15px;",
-        "footnote": "font-size:13px;color:#888;margin:5px 0;line-height:1.6;padding-left:15px;",
-    },
-    "dark": {
-        "body": "margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue','PingFang SC',sans-serif;font-size:15px;color:#c9d1d9;line-height:1.8;letter-spacing:0.3px;",
-        "h1": "font-size:24px;font-weight:bold;color:#e6edf3;text-align:center;margin:30px 0 20px;",
-        "h2": "font-size:20px;font-weight:bold;color:#e6edf3;margin:25px 0 15px;padding-left:12px;border-left:4px solid #58a6ff;",
-        "h3": "font-size:17px;font-weight:bold;color:#e6edf3;margin:20px 0 10px;",
-        "h4": "font-size:15px;font-weight:bold;color:#c9d1d9;margin:18px 0 8px;",
-        "p": "margin:10px 0;line-height:1.8;",
-        "blockquote": "border-left:4px solid #58a6ff;padding:12px 15px;margin:15px 0;background:#161b22;color:#8b949e;font-size:14px;line-height:1.7;border-radius:0 6px 6px 0;",
-        "code_inline": "background:#1f2937;color:#79c0ff;padding:2px 6px;border-radius:4px;font-size:13px;font-family:'Fira Code','Menlo',monospace;",
-        "code_block": "background:#0d1117;color:#c9d1d9;padding:16px;border-radius:8px;font-size:13px;line-height:1.6;overflow-x:auto;font-family:'Fira Code','Menlo',monospace;margin:15px 0;border:1px solid #30363d;white-space:pre-wrap;word-break:break-all;",
-        "ul": "margin:10px 0;padding-left:25px;",
-        "ol": "margin:10px 0;padding-left:25px;",
-        "li": "margin:5px 0;line-height:1.7;",
-        "a": "color:#58a6ff;text-decoration:none;",
-        "img": "max-width:100%;border-radius:8px;margin:15px auto;display:block;",
-        "table": "width:100%;border-collapse:collapse;margin:15px 0;font-size:13px;",
-        "th": "background:#161b22;color:#e6edf3;padding:10px 12px;border:1px solid #30363d;text-align:left;font-weight:bold;",
-        "td": "padding:10px 12px;border:1px solid #30363d;color:#c9d1d9;",
-        "hr": "border:none;border-top:1px solid #30363d;margin:25px 0;",
-        "strong": "color:#e6edf3;font-weight:bold;",
-        "em": "font-style:italic;color:#8b949e;",
-        "section": "padding:20px 15px;max-width:100%;box-sizing:border-box;background:#0d1117;",
-        "caption": "font-size:12px;color:#8b949e;text-align:center;margin:8px 0 15px;",
-        "footnote": "font-size:13px;color:#8b949e;margin:5px 0;line-height:1.6;padding-left:15px;",
+        "th": "background:#f7f7f7;padding:10px 12px;border:1px solid #dddddd;text-align:left;font-weight:bold;color:#021eaa;",
+        "td": "padding:10px 12px;border:1px solid #dddddd;",
+        "hr": "border:none;border-top:1px solid rgba(0,0,0,0.1);margin:20px 0;",
+        "strong": "color:#021eaa;font-weight:bold;",
+        "em": "font-style:italic;color:#555555;",
+        "highlight": "background-color:rgba(255,246,122,0.8);",
+        "section": "padding:16px;max-width:100%;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue','PingFang SC','Microsoft YaHei',sans-serif;font-size:16px;color:#333333;line-height:1.8;",
+        "caption": "font-size:12px;color:#888888;text-align:center;margin:0 0 16px;line-height:1.6;",
+        "footnote": "font-size:13px;color:#888888;margin:12px 0 0;line-height:1.6;text-align:left;",
     },
 }
+
+DEFAULT_THEME = "guoxue"
+DEFAULT_ACCENT = "#021eaa"
+MAX_BLOCKQUOTE_CHARS = 200
+
+
+def render_quote_block(theme, inner_html, plain_text):
+    """Render a quote/note block, avoiding >200-char <blockquote> (WeChat citation violation)."""
+    tag = theme.get("blockquote_tag", "blockquote")
+    style = theme.get("blockquote", "")
+    clean_len = len(re.sub(r"\s+", "", plain_text))
+    if tag == "blockquote" and clean_len > MAX_BLOCKQUOTE_CHARS:
+        print(
+            f"Warning: blockquote length ({clean_len} chars) exceeds {MAX_BLOCKQUOTE_CHARS}; "
+            "converted to <section> to avoid WeChat citation violation.",
+            file=sys.stderr,
+        )
+        tag = "section"
+    return f'<{tag} style="{style}">\n{inner_html}\n</{tag}>' if "\n" in inner_html else f'<{tag} style="{style}">{inner_html}</{tag}>'
+
+
+def resolve_theme(theme_name=DEFAULT_THEME, accent=None):
+    """Return the guoxue theme style dict, optionally replacing its accent color."""
+    base_name = theme_name if theme_name in THEMES else DEFAULT_THEME
+    theme = dict(THEMES[base_name])
+    if accent:
+        pattern = re.compile(re.escape(DEFAULT_ACCENT), re.I)
+        theme = {k: pattern.sub(accent, v) for k, v in theme.items()}
+    return theme
 
 
 def detect_format(text):
@@ -180,8 +114,8 @@ def detect_format(text):
 
 
 class MarkdownToMPConverter:
-    def __init__(self, theme_name="elegant"):
-        self.theme = THEMES.get(theme_name, THEMES["elegant"])
+    def __init__(self, theme_name=DEFAULT_THEME, accent=None):
+        self.theme = resolve_theme(theme_name, accent)
         self.in_code_block = False
         self.code_block_content = []
         self.code_block_lang = ""
@@ -290,7 +224,10 @@ class MarkdownToMPConverter:
                 level = len(m.group(1))
                 text = self._inline(m.group(2))
                 tag = f"h{level}"
-                output.append(f'<{tag} style="{self.s(tag)}">{text}</{tag}>')
+                if tag == "h2" and self.s("h2_span"):
+                    output.append(f'<h2 style="{self.s("h2")}"><span style="{self.s("h2_span")}">{text}</span></h2>')
+                else:
+                    output.append(f'<{tag} style="{self.s(tag)}">{text}</{tag}>')
                 i += 1
                 continue
 
@@ -361,9 +298,18 @@ class MarkdownToMPConverter:
         return "\n".join(lines)
 
     def _flush_blockquote(self):
-        content = "<br>".join(self._inline(l) for l in self.blockquote_lines)
+        lines = [l for l in self.blockquote_lines if l.strip()]
+        plain_text = "".join(re.sub(r"<[^>]+>", "", l) for l in lines)
+        bq_p_style = self.s("blockquote_p")
+        if bq_p_style:
+            inner = "\n".join(
+                f'<p style="{bq_p_style}">{self._inline(l)}</p>'
+                for l in lines
+            )
+        else:
+            inner = "<br>".join(self._inline(l) for l in self.blockquote_lines)
         self.blockquote_lines = []
-        return f'<blockquote style="{self.s("blockquote")}">{content}</blockquote>'
+        return render_quote_block(self.theme, inner, plain_text)
 
     def _flush_list(self):
         tag = self.list_type
@@ -421,8 +367,8 @@ class MarkdownToMPConverter:
 class PlainTextToMPConverter:
     """Convert plain text to MP HTML — treats each paragraph (double newline) as <p>."""
 
-    def __init__(self, theme_name="elegant"):
-        self.theme = THEMES.get(theme_name, THEMES["elegant"])
+    def __init__(self, theme_name=DEFAULT_THEME, accent=None):
+        self.theme = resolve_theme(theme_name, accent)
 
     def s(self, tag):
         return self.theme.get(tag, "")
@@ -436,7 +382,10 @@ class PlainTextToMPConverter:
                 continue
             # If it looks like a title (short, no punctuation at end)
             if len(para) < 50 and not para[-1] in "。，、；：！？.!?,;:":
-                output.append(f'<h2 style="{self.s("h2")}">{html_mod.escape(para)}</h2>')
+                if self.s("h2_span"):
+                    output.append(f'<h2 style="{self.s("h2")}"><span style="{self.s("h2_span")}">{html_mod.escape(para)}</span></h2>')
+                else:
+                    output.append(f'<h2 style="{self.s("h2")}">{html_mod.escape(para)}</h2>')
             else:
                 escaped = html_mod.escape(para).replace("\n", "<br>")
                 output.append(f'<p style="{self.s("p")}">{escaped}</p>')
@@ -464,8 +413,8 @@ class JSONToMPConverter:
     }
     """
 
-    def __init__(self, theme_name="elegant"):
-        self.theme = THEMES.get(theme_name, THEMES["elegant"])
+    def __init__(self, theme_name=DEFAULT_THEME, accent=None):
+        self.theme = resolve_theme(theme_name, accent)
 
     def s(self, tag):
         return self.theme.get(tag, "")
@@ -483,15 +432,30 @@ class JSONToMPConverter:
             if t == "heading":
                 level = sec.get("level", 2)
                 tag = f"h{min(max(level, 1), 6)}"
-                output.append(f'<{tag} style="{self.s(tag)}">{html_mod.escape(sec["text"])}</{tag}>')
+                escaped_text = html_mod.escape(sec["text"])
+                if tag == "h2" and self.s("h2_span"):
+                    output.append(f'<h2 style="{self.s("h2")}"><span style="{self.s("h2_span")}">{escaped_text}</span></h2>')
+                else:
+                    output.append(f'<{tag} style="{self.s(tag)}">{escaped_text}</{tag}>')
 
             elif t == "paragraph":
                 text_content = html_mod.escape(sec["text"]).replace("\n", "<br>")
                 output.append(f'<p style="{self.s("p")}">{text_content}</p>')
 
             elif t == "quote":
-                text_content = html_mod.escape(sec["text"]).replace("\n", "<br>")
-                output.append(f'<blockquote style="{self.s("blockquote")}">{text_content}</blockquote>')
+                bq_p_style = self.s("blockquote_p")
+                if bq_p_style:
+                    lines = [line for line in (sec["items"] if "items" in sec else sec.get("text", "").split("\n")) if line.strip()]
+                    inner = "\n".join(
+                        f'<p style="{bq_p_style}">{html_mod.escape(line)}</p>'
+                        for line in lines
+                    )
+                    plain_text = "".join(lines)
+                else:
+                    raw_text = sec.get("text", "")
+                    inner = html_mod.escape(raw_text).replace("\n", "<br>")
+                    plain_text = raw_text
+                output.append(render_quote_block(self.theme, inner, plain_text))
 
             elif t == "list":
                 tag = "ol" if sec.get("ordered") else "ul"
@@ -545,8 +509,8 @@ class HTMLStyleInjector:
         "pre": "code_block", "code": "code_inline", "hr": "hr",
     }
 
-    def __init__(self, theme_name="elegant"):
-        self.theme = THEMES.get(theme_name, THEMES["elegant"])
+    def __init__(self, theme_name=DEFAULT_THEME, accent=None):
+        self.theme = resolve_theme(theme_name, accent)
 
     def s(self, tag):
         theme_key = self.STYLE_MAP.get(tag, "")
@@ -566,44 +530,46 @@ class HTMLStyleInjector:
 
         result = re.sub(r"<(p|h[1-6]|blockquote|ul|ol|li|table|th|td|a|img|strong|b|em|i|pre|code|hr)(\s[^>]*)?>", inject_style, html_text, flags=re.I)
 
+        for m in re.finditer(r"<blockquote\b[^>]*>(.*?)</blockquote>", result, flags=re.I | re.S):
+            clean_len = len(re.sub(r"\s+", "", re.sub(r"<[^>]+>", "", m.group(1))))
+            if clean_len > MAX_BLOCKQUOTE_CHARS:
+                print(
+                    f"Warning: <blockquote> length ({clean_len} chars) exceeds {MAX_BLOCKQUOTE_CHARS}; "
+                    "WeChat MP may flag it as a citation violation. Split it or replace with <section>/<p>.",
+                    file=sys.stderr,
+                )
+
         section_style = self.theme.get("section", "")
         if not result.strip().startswith("<section"):
             result = f'<section style="{section_style}" data-tool="wechat-mp-html-gen">\n{result}\n</section>'
         return result
 
 
-def get_theme_styles_json(theme_name="elegant"):
-    """Export theme as JSON — useful for Claude to reference when composing HTML directly."""
-    theme = THEMES.get(theme_name, THEMES["elegant"])
+def get_theme_styles_json(theme_name=DEFAULT_THEME, accent=None):
+    """Export theme as JSON — useful when composing HTML directly."""
+    theme = resolve_theme(theme_name, accent)
     return json.dumps(theme, indent=2, ensure_ascii=False)
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Convert content to WeChat MP HTML")
+    parser = argparse.ArgumentParser(description="Convert content to WeChat MP HTML (guoxue + accent)")
     parser.add_argument("--input", "-i", help="Input file (reads stdin if omitted)")
     parser.add_argument("--output", "-o", help="Output HTML file")
-    parser.add_argument("--theme", "-t", default="elegant", help="Theme name")
+    parser.add_argument("--theme", "-t", default=DEFAULT_THEME, help="Theme name (default: guoxue)")
+    parser.add_argument("--accent", help=f"Override theme accent color (default: {DEFAULT_ACCENT}, e.g. '#8b2635')")
     parser.add_argument("--format", "-f", choices=["markdown", "text", "json", "html", "auto"],
                         default="auto", help="Input format (default: auto-detect)")
-    parser.add_argument("--list-themes", action="store_true", help="List available themes")
-    parser.add_argument("--export-theme", metavar="THEME",
+    parser.add_argument("--export-theme", nargs="?", const=DEFAULT_THEME, metavar="THEME",
                         help="Export theme styles as JSON (for manual HTML composition)")
     args = parser.parse_args()
 
-    if args.list_themes:
-        print("Available themes:")
-        for name in THEMES:
-            print(f"  - {name}")
-        sys.exit(0)
-
     if args.export_theme:
-        name = args.export_theme if args.export_theme in THEMES else "elegant"
-        print(get_theme_styles_json(name))
+        print(get_theme_styles_json(args.export_theme, accent=args.accent))
         sys.exit(0)
 
     if args.theme not in THEMES:
-        print(f"Warning: theme '{args.theme}' not found, using 'elegant'", file=sys.stderr)
-        args.theme = "elegant"
+        print(f"Warning: theme '{args.theme}' not found, using '{DEFAULT_THEME}'", file=sys.stderr)
+        args.theme = DEFAULT_THEME
 
     if args.input:
         content = Path(args.input).read_text(encoding="utf-8")
@@ -615,21 +581,21 @@ def main():
         fmt = detect_format(content)
 
     if fmt == "markdown":
-        converter = MarkdownToMPConverter(args.theme)
+        converter = MarkdownToMPConverter(args.theme, accent=args.accent)
     elif fmt == "text":
-        converter = PlainTextToMPConverter(args.theme)
+        converter = PlainTextToMPConverter(args.theme, accent=args.accent)
     elif fmt == "json":
-        converter = JSONToMPConverter(args.theme)
+        converter = JSONToMPConverter(args.theme, accent=args.accent)
     elif fmt == "html":
-        converter = HTMLStyleInjector(args.theme)
+        converter = HTMLStyleInjector(args.theme, accent=args.accent)
     else:
-        converter = MarkdownToMPConverter(args.theme)
+        converter = MarkdownToMPConverter(args.theme, accent=args.accent)
 
     html_output = converter.convert(content)
 
     if args.output:
         Path(args.output).write_text(html_output, encoding="utf-8")
-        print(json.dumps({"success": True, "output": args.output, "theme": args.theme, "format": fmt}))
+        print(json.dumps({"success": True, "output": args.output, "theme": args.theme, "accent": args.accent or DEFAULT_ACCENT, "format": fmt}))
     else:
         print(html_output)
 
