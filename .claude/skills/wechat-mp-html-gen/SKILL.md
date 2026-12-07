@@ -356,3 +356,23 @@ overflow, word-break, white-space
 用户：给这段 HTML 加上公众号兼容的样式
 → python3 <skill_dir>/scripts/md2mp.py -f html --accent "#021eaa" -o /tmp/out.html
 ```
+
+## v1.1 更新说明（2026-12-07）
+
+本版本保留 guoxue 主题、主色参数和既有诗词排版规则，针对公众号复制粘贴及 Markdown 转义修复以下问题。本节兼容性规则优先于前文使用 `<strong>`、`<ul>`、`<ol>` 的相关示例。
+
+### 1. 冒号与列表的微信兼容性
+
+- Markdown 加粗使用内联 `<span style="color:主题色;font-weight:bold;display:inline;">`，紧跟加粗文字的全角或半角冒号并入同一个 span，正文紧接其后，不插入换行。
+- Markdown / JSON 列表输出为带实际圆点（•）或数字序号的段落，避免原生列表在复制时被编辑器重新组织。段落使用内联缩进、行距和字号。
+- 例如（主色可按期替换）：
+
+```html
+<p style="margin:10px 0;padding-left:12px;text-indent:-12px;line-height:1.75;text-align:left;font-size:16px;color:#333333;">• <span style="color:#8b2635;font-weight:bold;display:inline;">主题一（秋日）：</span>咏秋感怀。</p>
+```
+
+### 2. Markdown 反斜杠转义
+
+- 在识别行内格式之前保护 Markdown 的 ASCII 标点转义及行内代码；格式解析完成后恢复文字。
+- 正确显示 `复旦\-同济`、`T\.Y`、`1\.`、`\(注\)`、`\&`，不将转义用反斜杠带入正文。
+- 保留行内代码、代码块以及非转义反斜杠（如 Windows 路径）；纯文本、JSON 和原始 HTML 不按 Markdown 转义规则全局清洗。
