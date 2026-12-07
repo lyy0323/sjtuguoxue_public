@@ -15,6 +15,7 @@ import sys
 import re
 import json
 import argparse
+import string
 import html as html_mod
 from datetime import datetime
 from pathlib import Path
@@ -80,6 +81,16 @@ def resolve_theme(theme_name=DEFAULT_THEME, accent=None):
         pattern = re.compile(re.escape(DEFAULT_ACCENT), re.I)
         theme = {k: pattern.sub(accent, v) for k, v in theme.items()}
     return theme
+
+
+def render_list(theme, items, ordered=False):
+    """Use paragraph bullets to avoid clipboard list restructuring in WeChat."""
+    style = ("margin:10px 0;padding-left:12px;text-indent:-12px;"
+             "line-height:1.75;text-align:left;font-size:16px;color:#333333;")
+    return "\n".join(
+        f'<p style="{style}">{str(i) + ". " if ordered else "• "}{item}</p>'
+        for i, item in enumerate(items, 1)
+    )
 
 
 def detect_format(text):
@@ -312,17 +323,31 @@ class MarkdownToMPConverter:
         return render_quote_block(self.theme, inner, plain_text)
 
     def _flush_list(self):
-        tag = self.list_type
-        style = self.s(tag)
-        items = "\n".join(
-            f'<li style="{self.s("li")}">{self._inline(item)}</li>'
-            for item in self.list_items
-        )
+        items = render_list(self.theme, [self._inline(item) for item in self.list_items],
+                            ordered=self.list_type == "ol")
         self.list_items = []
         self.list_type = None
-        return f'<{tag} style="{style}">\n{items}\n</{tag}>'
+        return items
 
     def _inline(self, text):
+        # Protect literal escapes and inline code before interpreting emphasis.
+        # Tokens cannot collide with the input; restore only after formatting.
+        prefix = "MP_LITERAL_"
+        while prefix in text:
+            prefix += "_"
+        literals = []
+
+        def protect(value):
+            token = f"{prefix}{len(literals)}_END"
+            literals.append(value)
+            return token
+
+        def literal(match):
+            if match.group(1) is not None:
+                return protect(html_mod.escape(match.group(1)))
+            return protect(f'<code style="{self.s("code_inline")}">{html_mod.escape(match.group(2))}</code>')
+
+        text = re.sub(r"\\([" + re.escape(string.punctuation) + r"])|`([^`]+)`", literal, text)
         # Images
         text = re.sub(
             r"!\[([^\]]*)\]\(([^)]+)\)",
@@ -337,14 +362,14 @@ class MarkdownToMPConverter:
         )
         # Bold + italic
         text = re.sub(
-            r"\*\*\*(.+?)\*\*\*",
-            lambda m: f'<strong style="{self.s("strong")}"><em style="{self.s("em")}">{m.group(1)}</em></strong>',
+            r"\*\*\*(.+?)\*\*\*([：:]?)",
+            lambda m: f'<span style="{self.s("strong")}display:inline;"><em style="{self.s("em")}">{m.group(1)}</em>{m.group(2)}</span>',
             text,
         )
         # Bold
         text = re.sub(
-            r"\*\*(.+?)\*\*",
-            lambda m: f'<strong style="{self.s("strong")}">{m.group(1)}</strong>',
+            r"\*\*(.+?)\*\*([：:]?)",
+            lambda m: f'<span style="{self.s("strong")}display:inline;">{m.group(1)}{m.group(2)}</span>',
             text,
         )
         # Italic
@@ -355,12 +380,9 @@ class MarkdownToMPConverter:
         )
         # Strikethrough
         text = re.sub(r"~~(.+?)~~", r"<s>\1</s>", text)
-        # Inline code
-        text = re.sub(
-            r"`([^`]+)`",
-            lambda m: f'<code style="{self.s("code_inline")}">{html_mod.escape(m.group(1))}</code>',
-            text,
-        )
+        # Restore protected escapes/code without interpreting them as markup.
+        for index, value in enumerate(literals):
+            text = text.replace(f"{prefix}{index}_END", value)
         return text
 
 
@@ -458,12 +480,9 @@ class JSONToMPConverter:
                 output.append(render_quote_block(self.theme, inner, plain_text))
 
             elif t == "list":
-                tag = "ol" if sec.get("ordered") else "ul"
-                items = "\n".join(
-                    f'<li style="{self.s("li")}">{html_mod.escape(item)}</li>'
-                    for item in sec.get("items", [])
-                )
-                output.append(f'<{tag} style="{self.s(tag)}">\n{items}\n</{tag}>')
+                output.append(render_list(
+                    self.theme, [html_mod.escape(item) for item in sec.get("items", [])],
+                    ordered=sec.get("ordered", False)))
 
             elif t == "image":
                 src = html_mod.escape(sec.get("src", ""))
